@@ -7,6 +7,7 @@
 */
 import { useState, useEffect } from "react";
 import { MessageCircle, X } from "lucide-react";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const WHATSAPP_NUMBER = "5562996869970";
 const DEFAULT_MESSAGE = "Olá! Vim pelo site e gostaria de saber mais sobre os serviços de criação de conteúdo.";
@@ -37,6 +38,7 @@ export function WhatsAppButton() {
   }, [showTooltip]);
 
   const handleClick = () => {
+    trackWhatsAppClick();
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };

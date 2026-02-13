@@ -6,6 +6,7 @@
   - Copyright e redes sociais
 */
 import { Instagram, Linkedin, Mail, Youtube } from "lucide-react";
+import { Link } from "wouter";
 
 const footerLinks = {
   servicos: [
@@ -138,12 +139,12 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Pedro Tiago. Todos os direitos reservados.
           </p>
           <div className="flex gap-6">
-            <button className="font-body text-xs text-white/30 hover:text-coral transition-colors">
+            <Link href="/termos" className="font-body text-xs text-white/30 hover:text-coral transition-colors">
               Termos de Uso
-            </button>
-            <button className="font-body text-xs text-white/30 hover:text-coral transition-colors">
+            </Link>
+            <Link href="/privacidade" className="font-body text-xs text-white/30 hover:text-coral transition-colors">
               Política de Privacidade
-            </button>
+            </Link>
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { trackCTABanner } from "@/lib/analytics";
 
 export function CTABanner() {
   return (
@@ -30,6 +31,7 @@ export function CTABanner() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 onClick={() => {
+                  trackCTABanner();
                   document.querySelector("#contato")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 className="bg-charcoal hover:bg-charcoal-light text-white font-body font-semibold text-base px-8 py-6 rounded-sm shadow-lg hover:shadow-xl transition-all duration-300 group"

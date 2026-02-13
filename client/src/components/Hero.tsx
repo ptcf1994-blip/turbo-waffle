@@ -9,6 +9,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { useEffect, useState } from "react";
+import { trackHeroCTA, trackHeroViewServices } from "@/lib/analytics";
 
 const HERO_BG = "https://private-us-east-1.manuscdn.com/sessionFile/nVJCDL1uMMCkCng4s2RwtI/sandbox/hg7yUA4WU1XHhFn6H0msSl-img-1_1770992350000_na1fn_aGVyby1iZw.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvblZKQ0RMMXVNTUNrQ25nNHMyUnd0SS9zYW5kYm94L2hnN3lVQTRXVTFYSGhGbjZIMG1zU2wtaW1nLTFfMTc3MDk5MjM1MDAwMF9uYTFmbl9hR1Z5YnkxaVp3LmpwZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=nF9H7aPGUX-kq~1kToXWbYEtjEm3rVri8Px0yUYoST65m216KYKLe7eshA06ApXzRbhhVNu9sCaefTitwgAi9GDTyx7vvoUGxOLF~LbIxKiCldo2llNrL1CzLcfjnOQ730vNXOQzBG41R8RSwozEfc1mSpWK5a7HTKhyvm7cVnTzRlIHhuAxHjahwdDzQSe-zhN5Mm6Kaeu-YVtI9sdtw08vs28UYct76JJV~Dy9EQmIi-znfQbGledcf9J0DLlj-AtJH3ebTKu3lE7OR64xl3LVchNDShvdIJiSKo9KKTSyfHzroImjMhxQZffBkc93r0sdwcMf2y3jP15OiAi73Q__";
 
@@ -108,6 +109,7 @@ export function Hero() {
           >
             <Button
               onClick={() => {
+                trackHeroCTA();
                 document.querySelector("#contato")?.scrollIntoView({ behavior: "smooth" });
               }}
               className="bg-coral hover:bg-coral-light text-white font-body font-semibold text-base px-8 py-6 rounded-sm shadow-lg hover:shadow-xl transition-all duration-300 group"
@@ -118,6 +120,7 @@ export function Hero() {
             <Button
               variant="outline"
               onClick={() => {
+                trackHeroViewServices();
                 document.querySelector("#servicos")?.scrollIntoView({ behavior: "smooth" });
               }}
               className="border-white/30 text-white hover:bg-white/10 font-body font-medium text-base px-8 py-6 rounded-sm transition-all duration-300 group bg-transparent"

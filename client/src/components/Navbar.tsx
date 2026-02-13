@@ -9,12 +9,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { trackNavbarCTA } from "@/lib/analytics";
 
 const navLinks = [
   { label: "Serviços", href: "#servicos" },
   { label: "Portfólio", href: "#portfolio" },
   { label: "Pacotes", href: "#pacotes" },
   { label: "Depoimentos", href: "#depoimentos" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -76,7 +78,7 @@ export function Navbar() {
             </button>
           ))}
           <Button
-            onClick={() => handleNavClick("#contato")}
+            onClick={() => { trackNavbarCTA(); handleNavClick("#contato"); }}
             className="bg-coral hover:bg-coral-light text-white font-body font-semibold px-6 rounded-sm shadow-md hover:shadow-lg transition-all duration-300"
           >
             Solicitar Orçamento
@@ -113,7 +115,7 @@ export function Navbar() {
             </button>
           ))}
           <Button
-            onClick={() => handleNavClick("#contato")}
+            onClick={() => { trackNavbarCTA(); handleNavClick("#contato"); }}
             className="bg-coral hover:bg-coral-light text-white font-body font-semibold rounded-sm mt-2 w-full"
           >
             Solicitar Orçamento

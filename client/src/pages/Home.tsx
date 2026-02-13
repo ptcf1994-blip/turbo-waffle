@@ -10,6 +10,8 @@ import { Pricing } from "@/components/Pricing";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { CookieConsent } from "@/components/CookieConsent";
+import { FAQ } from "@/components/FAQ";
 
 export default function Home() {
   return (
@@ -24,10 +26,12 @@ export default function Home() {
         <Pricing />
         <CTABanner />
         <Testimonials />
+        <FAQ />
         <ContactForm />
       </main>
       <Footer />
       <WhatsAppButton />
+      <CookieConsent />
     </div>
   );
 }

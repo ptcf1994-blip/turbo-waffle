@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail, MapPin, Phone, Send, Clock } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { trackContactFormSubmit } from "@/lib/analytics";
 
 const serviceOptions = [
   "Posts para Redes Sociais",
@@ -36,6 +37,7 @@ export function ContactForm() {
 
     // Simulate form submission
     setTimeout(() => {
+      trackContactFormSubmit();
       toast.success("Mensagem enviada com sucesso! Entraremos em contato em breve.");
       setFormData({ name: "", email: "", phone: "", service: "", message: "" });
       setIsSubmitting(false);

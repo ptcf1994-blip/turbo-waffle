@@ -13,6 +13,14 @@ import { useState, useMemo, useCallback } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { generatePixPayload } from "@/lib/pix";
 import { useLocation } from "wouter";
+import {
+  trackPricingClick,
+  trackPaymentModalOpen,
+  trackPaymentMethodSelect,
+  trackStripePaymentLink,
+  trackPixCopy,
+  trackPixConfirm,
+} from "@/lib/analytics";
 
 const PIX_KEY = "39948154878";
 const RECEIVER_NAME = "Pedro Tiago";
@@ -109,6 +117,11 @@ function PaymentModal({
   const [copied, setCopied] = useState(false);
   const [, navigate] = useLocation();
 
+  // Track modal open
+  useState(() => {
+    trackPaymentModalOpen(pkg.name);
+  });
+
   const pixPayload = useMemo(
     () =>
       generatePixPayload({
@@ -135,6 +148,7 @@ function PaymentModal({
     try {
       await navigator.clipboard.writeText(pixPayload);
       setCopied(true);
+      trackPixCopy(pkg.name, pkg.pixPrice);
       setTimeout(() => setCopied(false), 3000);
     } catch {
       const textarea = document.createElement("textarea");
@@ -144,11 +158,13 @@ function PaymentModal({
       document.execCommand("copy");
       document.body.removeChild(textarea);
       setCopied(true);
+      trackPixCopy(pkg.name, pkg.pixPrice);
       setTimeout(() => setCopied(false), 3000);
     }
-  }, [pixPayload]);
+  }, [pixPayload, pkg.name, pkg.pixPrice]);
 
   const handlePixDone = useCallback(() => {
+    trackPixConfirm(pkg.name);
     onClose();
     navigate(`/obrigado?pacote=${encodeURIComponent(pkg.name)}&metodo=pix`);
   }, [onClose, navigate, pkg.name]);
@@ -199,6 +215,10 @@ function PaymentModal({
               href={`${pkg.stripeLink}?success_url=${encodeURIComponent(window.location.origin + "/obrigado?pacote=" + encodeURIComponent(pkg.name) + "&metodo=cartao")}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                trackPaymentMethodSelect("card", pkg.name);
+                trackStripePaymentLink(pkg.name, pkg.priceValue);
+              }}
               className="flex items-center gap-4 p-4 border border-charcoal/10 rounded-sm hover:border-coral/40 hover:bg-coral/[0.03] transition-all duration-300 group"
             >
               <div className="w-12 h-12 rounded-sm bg-charcoal/5 flex items-center justify-center group-hover:bg-coral/10 transition-colors">
@@ -217,7 +237,10 @@ function PaymentModal({
 
             {/* Pix */}
             <button
-              onClick={() => setView("pix")}
+              onClick={() => {
+                trackPaymentMethodSelect("pix", pkg.name);
+                setView("pix");
+              }}
               className="flex items-center gap-4 p-4 border border-charcoal/10 rounded-sm hover:border-coral/40 hover:bg-coral/[0.03] transition-all duration-300 group w-full text-left"
             >
               <div className="w-12 h-12 rounded-sm bg-charcoal/5 flex items-center justify-center group-hover:bg-coral/10 transition-colors">
@@ -476,7 +499,10 @@ export function Pricing() {
 
                     {/* CTA - opens payment modal */}
                     <Button
-                      onClick={() => setSelectedPkg(pkg)}
+                      onClick={() => {
+                        trackPricingClick(pkg.name, pkg.priceValue);
+                        setSelectedPkg(pkg);
+                      }}
                       className={cn(
                         "w-full font-body font-semibold py-6 rounded-sm transition-all duration-300 group",
                         pkg.highlighted
